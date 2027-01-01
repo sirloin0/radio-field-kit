@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radio Field Kit: privacy policy</title>
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<style>
+  @font-face { font-family: "Atkinson Next"; src: url("atkinson.woff") format("woff"); font-weight: 200 800; font-display: swap; }
+  body { font: 400 1.125rem/1.55 "Atkinson Next", "Atkinson Hyperlegible", Verdana, system-ui, sans-serif; color: #E8E4D8; background: #0E1114; margin: 0; }
+  main { max-width: 42rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+  h1 { font-size: 2.4rem; font-weight: 800; letter-spacing: -0.022em; line-height: 1.05; margin: 1.5rem 0 1rem; }
+  h2 { font-size: 1.4rem; font-weight: 800; letter-spacing: -0.012em; margin: 2.2rem 0 .3rem; }
+  a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  a:hover { text-decoration-color: #F2B544; }
+  a:focus-visible { outline: 3px solid #F2B544; outline-offset: 3px; }
+  .home { font-weight: 800; text-decoration: none; display: inline-flex; align-items: center; gap: .6rem; }
+  .home img { width: 2rem; height: 2rem; }
+  .date, .note { color: #9BA5AB; }
+</style>
+</head>
+<body>
+<main>
+<p><a class="home" href="./"><img src="img/icon.svg" alt="" width="64" height="64">Radio Field Kit</a></p>
+<h1>Radio Field Kit: privacy policy</h1>
+<p class="date">In force from 2026-12-31. Applies to the app "Radio Field Kit" for Android (package
+com.familyhome.radiofieldkit). The app is being tested and is not yet on sale; this policy describes it as
+it is built, and will be updated here before any release that changes it.</p>
+
+<p><strong>The short version:</strong> the app talks to the radio you plug in, and goes online only when you
+ask it to: to download a map, or to get orbit data for satellite pass times. It collects nothing, sends nothing about you, and the developer cannot see anything
+you do with it.</p>
+
+<h2>Internet: only when you ask</h2>
+<p>The Android app asks for the internet permission for two things, each at a button you press:
+downloading an offline map, and getting orbit data for satellite pass times. Nothing else in the app opens a network connection, and nothing you receive, record or
+write down is ever sent to the developer or to anyone.</p>
+<p>When you download a map, the app asks a map server for the pieces of map that cover the area you chose:</p>
+<ul>
+  <li><strong>USGS maps</strong> come from the U.S. Geological Survey's National Map
+  (basemap.nationalmap.gov). The requests show the area you chose, which is around where you are, and, as
+  any web request does, your device's internet address. The USGS's own privacy policy applies to them.</li>
+  <li><strong>A map from a web address</strong> comes from the address you type; that server sees the request
+  and your internet address.</li>
+</ul>
+<p>When you get orbit data, the app asks celestrak.org for the public list of amateur satellites' orbits. That
+request does not contain your location or anything about you; like any website, celestrak.org sees your internet
+address. The pass times are worked out on your device.</p>
+<p>The app sends no account, no device identifier and nothing else with these requests. The developer runs
+no server and receives nothing.</p>
+
+<h2>What stays on your device</h2>
+<ul>
+  <li>Your settings, saved frequencies and channel lists.</li>
+  <li>Anything you choose to keep: notes, recorded audio clips, recorded radio samples, saved sweeps, and the
+  log of signals heard.</li>
+</ul>
+<p>These are files in the app's own storage. They leave the device only when you export or share one
+yourself. Removing the app removes them.</p>
+
+<h2>What the app can use on the device</h2>
+<ul>
+  <li><strong>The USB radio.</strong> Android asks you to allow the app to use the radio when you plug it in.
+  The app reads radio samples from it and sends it settings such as the frequency.</li>
+  <li><strong>Location, only if you turn it on.</strong> "My location" shows where you are on the
+  app's maps, and is used to work out satellite pass times and to find a transmitter from several places. "GPS tagging" is
+  a separate choice: with it on, the signal log, recorded clips and the coverage map also keep where a signal was heard.
+  Android asks you first. Your position stays on your device (and is in an export, if you make one), and the app works without it. A map download
+  uses a point rounded to about 2 km, not your exact position (above).</li>
+  <li><strong>Sound.</strong> The app plays what the radio receives. It does not use the microphone.</li>
+</ul>
+
+<h2>Reporting a problem</h2>
+<p>The app keeps a short record of how it and the radio are doing, in its own storage: its version, the make
+and Android version of your device, what is plugged into the USB port, the radio's rates and losses, the
+frequency and settings in use, and, if the app has crashed, where. It holds no position, no notes, no
+recordings and no serial numbers.</p>
+<p>The app never sends this record. If you press "Report a problem", the app shows you the whole report and
+hands it to your own mail app as a message addressed to the developer. You can change it, or not send it.
+If you do send it, the developer receives that message and your email address, as with any email, and uses
+them only to look into the problem and to answer you.</p>
+
+<h2>What the app does not do</h2>
+<p>No advertising, no tracking, no analytics, no automatic crash reporting, no accounts, no contacts,
+no microphone, no camera. Nothing is sold or shared with anyone. The app does not transmit on any radio.</p>
+
+<h2>Children</h2>
+<p>The app is not directed at children and collects no personal information from anyone.</p>
+
+<h2>Changes and contact</h2>
+<p>If this policy changes, the new one is published here with its date. Questions:
+<a href="mailto:offlineready0@gmail.com">offlineready0@gmail.com</a>.</p>
+</main>
+</body>
+</html>
