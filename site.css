@@ -1,0 +1,110 @@
+@font-face { font-family: "Atkinson Next"; src: url("atkinson.woff") format("woff"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "Chivo"; src: url("chivo.woff") format("woff"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Chivo Mono"; src: url("chivo-mono.woff") format("woff"); font-weight: 100 900; font-display: swap; }
+/* The colours are the app's: its waterfall (night to pink to amber) and its frequency chart. */
+:root { color-scheme: light; --night: #1b0c36; --ink: #1b0c36; --soft: #574b6c; --paper: #fff; --tint: #e3f1f3; --pink: #d4207a; --amber: #f2b544; --line: #cfc8dc; }
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 1rem; -webkit-text-size-adjust: 100%; }
+body { margin: 0; font: 400 1.125rem/1.55 "Atkinson Next", "Atkinson Hyperlegible", Verdana, system-ui, sans-serif; color: var(--ink); background: var(--paper); overflow-x: clip; }
+img, video, svg { max-width: 100%; height: auto; display: block; }
+.wrap { max-width: 75rem; margin-inline: auto; padding-inline: max(1.25rem, 3vw); }
+.measure { max-width: 42rem; }
+.small { font-size: .95rem; color: var(--soft); max-width: 46rem; }
+a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 3px; text-decoration-color: var(--pink); }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; }
+h1, h2, h3, caption { font-family: "Chivo", "Atkinson Next", sans-serif; text-wrap: balance; }
+h1 { font-weight: 800; font-size: clamp(2.6rem, 5.4vw, 4.4rem); line-height: 1; letter-spacing: -.03em; margin: 0 0 1.2rem; }
+h2 { font-weight: 800; font-size: clamp(1.9rem, 3.6vw, 2.9rem); line-height: 1.08; letter-spacing: -.02em; margin: 0 0 1.2rem; }
+h3 { font-weight: 700; font-size: 1.35rem; line-height: 1.2; margin: 0 0 .5rem; }
+p { margin: 0 0 1rem; }
+.lead { font-size: 1.28rem; line-height: 1.45; }
+section { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
+.skip { position: absolute; left: -99rem; } .skip:focus { left: 1rem; top: 1rem; z-index: 9; background: #fff; color: var(--ink); padding: .6rem 1rem; }
+
+.night { background: var(--night); color: #f6f1ff; --soft: #c5b8dc; }
+.night a { text-decoration-color: var(--amber); }
+.night a:focus-visible, .night button:focus-visible { outline-color: var(--amber); }
+
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1rem; }
+.brand { font: 800 1.15rem/1 "Chivo", sans-serif; text-decoration: none; display: inline-flex; align-items: center; gap: .6rem; min-height: 44px; }
+.brand img { width: 2.2rem; height: 2.2rem; }
+nav { display: flex; gap: 1.4rem; font-size: 1rem; } nav a { text-decoration: none; padding-block: .6rem; } nav a:hover { text-decoration: underline; text-decoration-color: var(--amber); }
+@media (max-width: 56rem) { nav .wide { display: none; } }
+
+.hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; padding-block: clamp(1rem, 3vw, 2.5rem) clamp(1.5rem, 3vw, 2.5rem); }
+@media (max-width: 62rem) { .hero { grid-template-columns: minmax(0, 1fr); } .say .lead { max-width: 38rem; } }
+.hero h1 span { display: block; } .hero h1 { font-size: clamp(2.3rem, 4.1vw, 3.5rem); text-wrap: wrap; } @media (max-width: 62rem) { .hero h1 { font-size: clamp(2.4rem, 8.5vw, 4.4rem); } }
+.button { display: inline-block; font: 700 1.1rem/1 "Chivo", sans-serif; background: var(--amber); color: #1b0c36; padding: 1rem 1.3rem; border-radius: .5rem; text-decoration: none; margin-right: 1rem; }
+.button:hover { background: #ffcb66; }
+.acts { margin-bottom: 1rem; }
+.tablet { background: #0a0612; padding: clamp(.45rem, 1.1vw, .8rem); border-radius: clamp(.8rem, 1.8vw, 1.5rem); box-shadow: 0 0 0 2px #5a4a78, 0 1.6rem 3rem #08030f99; }
+.tablet img { border-radius: clamp(.3rem, .9vw, .7rem); width: 100%; background: #0a0612; }
+.told { margin: 1.1rem 0 0; min-height: 3.1rem; display: flex; gap: .3rem 1rem; flex-wrap: wrap; align-items: baseline; } .told span { flex: 1 1 16rem; }
+#mhz { font: 600 1.35rem/1.2 "Chivo Mono", ui-monospace, monospace; color: var(--amber); white-space: nowrap; flex: none; min-width: 9.6em; }
+
+/* The frequency chart: the page's own dial. */
+.dial { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); height: clamp(9.5rem, 15vw, 12rem); align-items: end; border-bottom: 6px solid var(--amber); }
+.dial button { appearance: none; border: 0; border-right: 2px solid var(--night); border-radius: 0; margin: 0; cursor: pointer; background: var(--c); color: #1b0c36; height: 86%; padding: .8rem .3rem; font: 800 clamp(1.05rem, 2vw, 1.6rem)/1.1 "Chivo", sans-serif; letter-spacing: -.01em; display: flex; flex-direction: column; align-items: center; justify-content: space-between; transition: height .18s ease-out; }
+.dial button:last-child { border-right: 0; }
+.dial button:hover { height: 92%; }
+.dial button[aria-pressed="true"] { height: 100%; box-shadow: inset 0 .5rem 0 #1b0c36; padding-top: 1.3rem; }
+.dial button:focus-visible { outline: 4px solid #1b0c36; outline-offset: -9px; }
+.dial small { font: 600 .9rem/1 "Chivo Mono", ui-monospace, monospace; }
+@media (max-width: 48rem) { .dial { height: 12.5rem; } .dial span { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; } .dial button { flex-direction: column-reverse; justify-content: space-between; } .dial small { font-size: .82rem; } .dial button[aria-pressed="true"] { padding-top: 1.1rem; } }
+.under { padding-block: 1.2rem 1.8rem; margin-block: 0; max-width: 75rem; }
+
+.film { background: var(--tint); }
+.film video { width: 100%; border-radius: .8rem; background: #0a0612; }
+.films { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; margin: 1rem 0 1.2rem; }
+.films button { appearance: none; text-align: left; font: 400 1rem/1.35 "Atkinson Next", sans-serif; color: var(--ink); background: #fff; border: 2px solid transparent; border-radius: .5rem; padding: .9rem 1rem; cursor: pointer; }
+.films b { display: block; font: 700 1.15rem/1.25 "Chivo", sans-serif; }
+.films button:hover { border-color: #1b0c3655; } .films button[aria-pressed="true"] { border-color: var(--pink); }
+@media (max-width: 44rem) { .films { grid-template-columns: minmax(0, 1fr); } }
+
+.row { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: clamp(1.2rem, 4vw, 3.5rem); align-items: center; margin-top: clamp(2.2rem, 5vw, 4rem); }
+.row.flip .pic { order: 2; } .row.flip { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); }
+.pic img { width: 100%; border-radius: .9rem; border: .5rem solid #0a0612; background: #0a0612; }
+.pic p { font-size: .9rem; color: var(--soft); margin: .5rem 0 0; }
+.pair { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: clamp(1.5rem, 6vw, 6rem); align-items: center; margin-top: clamp(3rem, 7vw, 5.5rem); }
+.phone { text-align: center; } .phone img { width: min(100%, 23rem); margin-inline: auto; border: .55rem solid #0a0612; border-radius: 2.4rem; background: #0a0612; } .phone p { font-size: .9rem; color: var(--soft); margin: .6rem 0 0; }
+.pair h3:not(:first-child) { margin-top: 1.8rem; }
+@media (max-width: 50rem) { .row, .row.flip, .pair { grid-template-columns: minmax(0, 1fr); } .row.flip .pic { order: 0; } .phone img { width: min(80%, 20rem); } }
+
+ul { margin: 0 0 1.4rem; padding: 0; list-style: none; } ul li { padding: .6rem 0; border-top: 1px solid var(--line); }
+.night ul li { border-color: #ffffff2e; }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.8rem, 6vw, 5rem); }
+@media (max-width: 44rem) { .two { grid-template-columns: minmax(0, 1fr); } }
+.heard { background: #f4e9a6; --line: #1b0c3630; } .heard .two { margin-block: 1.5rem .8rem; }
+
+.chain { width: 100%; margin-block: .5rem 2rem; }
+.steps { counter-reset: s; list-style: none; margin: 0 0 1.5rem; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; }
+.steps li { counter-increment: s; } .steps li::before { content: counter(s); display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--pink); color: #fff; font: 800 1.2rem/1 "Chivo", sans-serif; margin-bottom: .8rem; }
+@media (max-width: 62rem) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 36rem) { .steps { grid-template-columns: minmax(0, 1fr); gap: 1.2rem; } .steps li { display: grid; grid-template-columns: 3.4rem minmax(0, 1fr); } .steps li::before { grid-row: 1 / 3; } .steps p { margin: 0; } }
+
+.tint { background: var(--tint); --line: #1b0c3626; }
+.tables { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.8rem, 5vw, 4rem); margin-block: 1.5rem; align-items: start; }
+@media (max-width: 56rem) { .tables { grid-template-columns: minmax(0, 1fr); } }
+table { border-collapse: collapse; width: 100%; } caption { text-align: left; font-weight: 700; font-size: 1.35rem; padding-bottom: .6rem; }
+th, td { text-align: left; vertical-align: top; padding: .9rem 0; border-top: 1px solid var(--line); } th { width: 34%; padding-right: 1.2rem; font-weight: 700; }
+.yes { color: #0a6b3d; } .later { color: #8a4300; } .no { color: #a3125a; }
+
+.price { background: var(--amber); --line: #1b0c3640; } .price h2 { font-size: clamp(2.6rem, 6.5vw, 5rem); line-height: 1; }
+.price a { text-decoration-color: var(--ink); overflow-wrap: anywhere; }
+
+.ask { max-width: 50rem; margin-bottom: 2rem; }
+details { border-top: 1px solid var(--line); } details:last-child { border-bottom: 1px solid var(--line); }
+summary { font: 700 1.2rem/1.3 "Chivo", sans-serif; cursor: pointer; padding: 1rem 2.2rem 1rem 0; list-style: none; position: relative; } summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; position: absolute; right: .3rem; top: .75rem; font-size: 1.6rem; line-height: 1.2; color: var(--pink); } details[open] summary::after { content: "\2013"; }
+details p { max-width: 42rem; }
+
+footer { padding-block: 2.2rem; } .links { display: flex; flex-wrap: wrap; gap: .3rem 1.6rem; } .links a { padding-block: .4rem; }
+
+@media (prefers-reduced-motion: no-preference) { #screen.tuned { animation: fall .45s ease-out; } @keyframes fall { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .dial button { transition: none; } }
+
+/* Help, the connecting guide and the privacy policy */
+.text main { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4.5rem; }
+.text h1 { font-size: clamp(2.1rem, 5vw, 3.1rem); } .text h2 { font-size: 1.5rem; letter-spacing: -.01em; margin: 2.2rem 0 .4rem; }
+.text main ul { list-style: disc; padding-left: 1.3rem; } .text main ul li { border: 0; padding: .2rem 0; }
+.text .date, .text .note { color: var(--soft); }
